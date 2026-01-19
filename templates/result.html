@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Match Result</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+        body { font-family: 'Orbitron', sans-serif; background:#0f0f0f; color:#fff; text-align:center; padding:50px; }
+        .card { background:#1a1a1a; padding:25px; margin:20px auto; border-radius:20px; width:500px; box-shadow:0 0 25px #00ffea,0 0 50px #00ffea; }
+        h2, h3 { color:#00ffea; text-shadow:0 0 15px #00ffea; }
+        ul { list-style:none; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+        li { padding:8px 12px; border-radius:10px; font-weight:bold; }
+        .matched { background:#00ff00; color:#0f0f0f; box-shadow:0 0 15px #00ff00,0 0 30px #00ff00; }
+        .missing { background:#ff0000; color:#fff; box-shadow:0 0 15px #ff0000,0 0 30px #ff0000; }
+        .tip { color:#ffb400; margin-top:5px; }
+        .progress-container { background:#0d0d0d; border-radius:20px; overflow:hidden; margin:20px 0; height:25px; box-shadow:0 0 10px #00ffea; }
+        .progress-bar { height:25px; width:0; background:#00ffea; text-align:center; line-height:25px; color:#0f0f0f; font-weight:bold; font-size:1em; transition: width 1.5s ease-in-out; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Resume Match Score</h2>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar">{{ score }}%</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Matched Skills</h3>
+        <ul>
+            {% for skill in matched %}
+                <li class="matched">{{ skill }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Missing Skills</h3>
+        <ul>
+            {% for skill in missing %}
+                <li class="missing">{{ skill }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>AI Improvement Suggestions</h3>
+        <ul>
+            {% for tip in improvement_tips %}
+                <li class="tip">{{ tip }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <script>
+        // Animate the progress bar
+        const bar = document.getElementById('progress-bar');
+        bar.style.width = '0%';
+        setTimeout(() => {
+            bar.style.width = '{{ score }}%';
+        }, 100);
+    </script>
+</body>
+</html>

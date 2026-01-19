@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume & Job Matcher AI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background:#0f0f0f;
+            color:#fff;
+            margin:0;
+            padding:0;
+        }
+
+        .wrapper {
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+
+        .container {
+            width:500px;
+            background:#1a1a1a;
+            border-radius:20px;
+            padding:40px;
+            box-shadow:0 0 30px #00ffea,0 0 60px #00ffea;
+            text-align:center;
+        }
+
+        h2 {
+            color:#00ffea;
+            text-shadow:0 0 15px #00ffea;
+            margin-bottom:25px;
+        }
+
+        form {
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+        }
+
+        input[type="file"], textarea {
+            width:100%;
+            padding:12px;
+            border-radius:10px;
+            border:1px solid #00ffea;
+            background:#0d0d0d;
+            color:#fff;
+            font-size:1em;
+        }
+
+        button {
+            padding:12px 25px;
+            background:#00ffea;
+            color:#0f0f0f;
+            font-weight:bold;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            box-shadow:0 0 15px #00ffea;
+            transition:0.3s;
+        }
+
+        button:hover {
+            box-shadow:0 0 30px #00ffe0;
+            transform:scale(1.05);
+        }
+
+        label {
+            font-weight:bold;
+            display:block;
+            text-align:left;
+            margin-bottom:5px;
+        }
+
+        /* Dynamic skill highlights */
+        .highlighted {
+            background:#00ffea;
+            color:#0f0f0f;
+            border-radius:5px;
+            padding:2px 6px;
+            box-shadow:0 0 10px #00ffea;
+            margin:2px;
+            display:inline-block;
+            transition:0.3s;
+        }
+
+        .highlighted:hover {
+            box-shadow:0 0 20px #00ffe0;
+            transform:scale(1.1);
+        }
+
+        #skills-preview {
+            margin-top:10px;
+            text-align:left;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="container">
+            <h2>Resume & Job Matcher AI</h2>
+            <form method="POST" enctype="multipart/form-data">
+                <label for="resume">Upload Resume (PDF)</label>
+                <input type="file" id="resume" name="resume" required>
+
+                <label for="job">Paste Job Description</label>
+                <textarea id="job" name="job" rows="8" placeholder="Paste job description here..." required></textarea>
+
+                <div id="skills-preview"></div>
+
+                <button type="submit">Check Match</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // List of skills to detect dynamically
+        const SKILLS = [
+            "python","java","c++","sql","html","css","javascript","js","react","reactjs",
+            "node","node.js","express","flask","django","vue","angular",
+            "machine learning","deep learning","ai",
+            "data analysis","pandas","numpy",
+            "git","github","linux",
+            "fullstack","backend","frontend","api","rest","graphql",
+            "docker","kubernetes","aws","azure","devops"
+        ];
+
+        const jobTextarea = document.getElementById("job");
+        const previewDiv = document.getElementById("skills-preview");
+
+        jobTextarea.addEventListener("input", () => {
+            const text = jobTextarea.value.toLowerCase();
+            previewDiv.innerHTML = ""; // clear previous
+
+            SKILLS.forEach(skill => {
+                if(text.includes(skill)) {
+                    const span = document.createElement("span");
+                    span.className = "highlighted";
+                    span.textContent = skill;
+                    previewDiv.appendChild(span);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
